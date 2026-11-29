@@ -1,0 +1,77 @@
+/* Hallmark | sports editorial | signature: five-a-side pitch | job: join */
+/* The pitch diagram gives the planned format a visual without implying a secured venue. */
+:root {
+  --black: #111512;
+  --white: #f7faf5;
+  --green: #a7f451;
+  --turf: #297043;
+  --stripe: #23663b;
+  --line: #e0f5da;
+  --muted: #c6d3c9;
+  --border: #626e64;
+  --body: "Segoe UI", system-ui, sans-serif;
+  --display: "Arial Black", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--black); color: var(--white); font: 1rem/1.55 var(--body); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.wrap { width: min(90%, 78rem); margin-inline: auto; }
+.mast { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); }
+.mast a { text-decoration: none; }
+.mast a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); min-height: 35rem; padding-block: 3.5rem; }
+h1, h2 { margin: 0; font-family: var(--display); letter-spacing: -.065em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 5.9vw, 6rem); line-height: .99; }
+h2 { font-size: clamp(2.15rem, 4.4vw, 4rem); line-height: 1.02; }
+p { margin: 1.2rem 0; color: var(--muted); }
+.hero p { max-width: 27rem; }
+.button { display: inline-block; width: fit-content; border: 2px solid var(--green); background: var(--green); color: var(--black); text-decoration: none; font: 700 1rem/1.3 var(--body); padding: .85rem 1.15rem; cursor: pointer; }
+.button:hover { background: var(--white); border-color: var(--white); }
+.button:active { background: var(--muted); }
+.button:disabled { background: var(--border); border-color: var(--border); color: var(--white); cursor: default; }
+.pitch { aspect-ratio: 4 / 3; padding: 8%; border: 1px solid var(--turf); background: repeating-linear-gradient(90deg, var(--turf) 0 12.5%, var(--stripe) 12.5% 25%); }
+.markings { position: relative; width: 100%; height: 100%; border: 2px solid var(--line); }
+.markings i { display: block; position: absolute; }
+.halfway { top: 0; bottom: 0; left: 50%; border-left: 2px solid var(--line); }
+.circle { top: 50%; left: 50%; width: 23%; aspect-ratio: 1; border: 2px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%); }
+.box, .goal { top: 50%; transform: translateY(-50%); border: 2px solid var(--line); }
+.box { width: 15%; height: 46%; }
+.box-left { left: -2px; }
+.box-right { right: -2px; }
+.goal { width: 6%; height: 21%; }
+.goal-left { right: 100%; }
+.goal-right { left: 100%; }
+.player { width: 5%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.light { background: var(--green); }
+.dark { background: var(--black); color: var(--white); border: 1px solid var(--white); }
+.p1 { left: 9%; top: 50%; } .p2 { left: 28%; top: 26%; }
+.p3 { left: 27%; top: 73%; } .p4 { left: 43%; top: 54%; } .p5 { left: 46%; top: 23%; }
+.p6 { left: 91%; top: 50%; } .p7 { left: 73%; top: 27%; }
+.p8 { left: 72%; top: 74%; } .p9 { left: 59%; top: 47%; } .p10 { left: 57%; top: 79%; }
+.signup { border-block: 1px solid var(--border); padding-block: clamp(3rem, 8vw, 7rem); scroll-margin-top: 1rem; }
+.form-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 7rem); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.wide { grid-column: 1 / -1; }
+label { display: grid; align-content: start; gap: .35rem; }
+input, textarea {
+  min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: 0; padding: .65rem;
+  font: inherit; color: var(--white); background: var(--black); color-scheme: dark;
+}
+textarea { resize: vertical; }
+.form-note { margin: 0; font-size: .9rem; }
+.notice { padding: .85rem; border: 1px solid var(--green); color: var(--white); }
+footer { padding-block: 1.6rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 46rem) {
+  .hero, .form-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: auto; }
+  .pitch { max-width: 32rem; }
+}
+@media (max-width: 28rem) {
+  form { grid-template-columns: minmax(0, 1fr); }
+}

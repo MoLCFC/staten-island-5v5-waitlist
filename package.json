@@ -1,0 +1,7 @@
+{
+  "name": "staten-island-five-a-side",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join the waitlist for a planned indoor 5v5 soccer field rental in Staten Island.">
+  <title>Indoor 5v5 Soccer in Staten Island</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="mast wrap">
+    <a href="/" aria-label="Home">Staten Island, NY</a>
+    <a href="#waitlist">The waitlist</a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">Indoor 5v5<br>for Staten Island.</h1>
+        <p>We’re planning an indoor field you can rent with your team.</p>
+        <a class="button" href="#waitlist">Join for a discount</a>
+      </div>
+      <div class="pitch" aria-hidden="true">
+        <div class="markings">
+          <i class="halfway"></i><i class="circle"></i>
+          <i class="box box-left"></i><i class="box box-right"></i>
+          <i class="goal goal-left"></i><i class="goal goal-right"></i>
+          <i class="player light p1"></i><i class="player light p2"></i><i class="player light p3"></i><i class="player light p4"></i><i class="player light p5"></i>
+          <i class="player dark p6"></i><i class="player dark p7"></i><i class="player dark p8"></i><i class="player dark p9"></i><i class="player dark p10"></i>
+        </div>
+      </div>
+    </section>
+    <section class="signup" id="waitlist" aria-labelledby="join-heading">
+      <div class="form-layout wrap">
+        <div>
+          <h2 id="join-heading">Get on the waitlist.</h2>
+          <p>Sign up for a rental discount and updates as we work to secure a location.</p>
+        </div>
+        <div>
+          <!-- status -->
+          <form action="/waitlist#waitlist" method="post">
+            <label>Full name <input name="name" autocomplete="name" maxlength="120" required></label>
+            <label>Date of birth <input type="date" name="birthDate" autocomplete="bday" min="1900-01-01" required></label>
+            <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+            <label>Phone number <input type="tel" name="phone" autocomplete="tel" maxlength="35" required></label>
+            <label class="wide">Why would you love an indoor soccer spot in Staten Island?
+              <textarea name="reason" rows="4" maxlength="1000" required></textarea>
+            </label>
+            <p class="wide form-note">We collect these details to manage the waitlist, contact you about the opening and discount, and understand local interest.</p>
+            <button class="button wide" type="submit">Join the waitlist</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Indoor 5v5 soccer in Staten Island</footer>
+</body>
+</html>
