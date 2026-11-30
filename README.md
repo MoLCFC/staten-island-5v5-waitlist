@@ -23,7 +23,7 @@ Invoke-RestMethod http://127.0.0.1:3000/admin/stats -Headers $headers
 
 - **Total visits** counts landing-page requests before any interaction, including repeat loads. Requests identified as bots or prefetches, assets, form submissions, and confirmation loads are excluded.
 - **Estimated unique visitors** counts random first-party browser cookies. Clearing cookies, blocking them, or using multiple browsers can increase the estimate. Shared browsers can reduce it. Some automated traffic can still count as visits.
-- **Signups** counts accepted submissions by distinct email address. The private `/admin/waitlist` endpoint returns the full records for the operators.
+- **Signups** counts accepted submissions. Duplicate submissions are identified by email when supplied and by normalized phone number for phone-only entries. The private `/admin/waitlist` endpoint returns the full records for the operators.
 
 ## Deployment
 

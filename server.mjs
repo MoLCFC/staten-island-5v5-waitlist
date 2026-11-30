@@ -30,7 +30,12 @@ function appendRecord(path, record) {
 }
 
 const getWaitlist = () => readRecords(waitlistFile);
-const emails = new Set(getWaitlist().map(entry => entry.email));
+const signupKey = entry => entry.email
+  ? 'email:' + entry.email.toLowerCase()
+  : 'phone:' + entry.phone.replace(/\D/g, '');
+const existingSignups = getWaitlist();
+const signupKeys = new Set(existingSignups.map(signupKey));
+let signups = existingSignups.length;
 const visitors = new Set();
 const visitsByDay = new Map();
 let totalVisits = 0;
@@ -45,7 +50,7 @@ function countVisit({ visitor, visitedAt }) {
 for (const visit of readRecords(visitsFile)) countVisit(visit);
 
 function getStats() {
-  return { totalVisits, estimatedUniqueVisitors: visitors.size, signups: emails.size };
+  return { totalVisits, estimatedUniqueVisitors: visitors.size, signups };
 }
 
 function getDailyVisits() {
@@ -133,14 +138,15 @@ async function submit(request, response) {
   const phoneDigits = entry.phone.replace(/\D/g, '');
   const errors = {};
   if (!entry.name || entry.name.length > 120) errors.name = 'Enter a name of 1 to 120 characters.';
-  if (!validBirth) errors.birthDate = 'Enter a date of birth between January 1, 1900 and today.';
-  if (entry.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email)) {
+  if (entry.birthDate && !validBirth) errors.birthDate = 'Enter a date of birth between January 1, 1900 and today.';
+  if (!entry.email && !entry.phone) errors.email = 'Enter an email address or a phone number.';
+  if (entry.email && (entry.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email))) {
     errors.email = 'Enter a valid email address.';
   }
-  if (entry.phone.length > 35 || !/^[+\d(). -]+$/.test(entry.phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+  if (entry.phone && (entry.phone.length > 35 || !/^[+\d(). -]+$/.test(entry.phone) || phoneDigits.length < 7 || phoneDigits.length > 15)) {
     errors.phone = 'Enter a phone number with 7 to 15 digits.';
   }
-  if (!entry.reason || entry.reason.length > 1000) errors.reason = 'Enter a response of 1 to 1,000 characters.';
+  if (entry.reason.length > 1000) errors.reason = 'Keep your response to 1,000 characters or fewer.';
   if (Object.keys(errors).length) {
     const firstField = Object.keys(errors)[0];
     return page(response, 422, {
@@ -149,9 +155,11 @@ async function submit(request, response) {
       errors,
     });
   }
-  if (!emails.has(entry.email)) {
+  const key = signupKey(entry);
+  if (!signupKeys.has(key)) {
     appendRecord(waitlistFile, { ...entry, joinedAt: new Date().toISOString() });
-    emails.add(entry.email);
+    signupKeys.add(key);
+    signups++;
   }
   respond(response, 303, 'text/plain; charset=utf-8', '', { Location: '/joined#waitlist' });
 }
@@ -188,7 +196,7 @@ export const server = createServer(async (request, response) => {
     }
     if (request.method === 'GET' && path === '/joined') {
       return page(response, 200, {
-        message: '<div class="notice success-panel" role="status"><strong>You’re on the waitlist.</strong><p>We’ll email you about the discount and opening updates.</p></div>',
+        message: '<div class="notice success-panel" role="status"><strong>You’re on the waitlist.</strong><p>We’ll contact you about the discount and opening updates.</p></div>',
         joined: true,
       });
     }

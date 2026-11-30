@@ -47,23 +47,24 @@
               <p class="field-error" id="name-error">{{error:name}}</p>
             </div>
             <div class="field">
-              <label for="birthDate">Date of birth</label>
-              <input id="birthDate" type="date" name="birthDate" autocomplete="bday" min="1900-01-01" max="{{today}}" value="{{value:birthDate}}" {{invalid:birthDate}} aria-describedby="birthDate-error" required>
+              <label for="birthDate">Date of birth (optional)</label>
+              <input id="birthDate" type="date" name="birthDate" autocomplete="bday" min="1900-01-01" max="{{today}}" value="{{value:birthDate}}" {{invalid:birthDate}} aria-describedby="birthDate-error">
               <p class="field-error" id="birthDate-error">{{error:birthDate}}</p>
             </div>
+            <p class="wide form-note" id="contact-help">Enter an email address or a phone number so we can reach you. You can provide both.</p>
             <div class="field">
               <label for="email">Email</label>
-              <input id="email" type="email" name="email" autocomplete="email" maxlength="254" value="{{value:email}}" {{invalid:email}} aria-describedby="email-error" required>
+              <input id="email" type="email" name="email" autocomplete="email" maxlength="254" value="{{value:email}}" {{invalid:email}} aria-describedby="contact-help email-error">
               <p class="field-error" id="email-error">{{error:email}}</p>
             </div>
             <div class="field">
               <label for="phone">Phone number</label>
-              <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="35" value="{{value:phone}}" {{invalid:phone}} aria-describedby="phone-error" required>
+              <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="35" value="{{value:phone}}" {{invalid:phone}} aria-describedby="contact-help phone-error">
               <p class="field-error" id="phone-error">{{error:phone}}</p>
             </div>
             <div class="field wide">
-              <label for="reason">Why would you love an indoor soccer spot in Staten Island?</label>
-              <textarea id="reason" name="reason" rows="4" maxlength="1000" {{invalid:reason}} aria-describedby="reason-error" required>{{value:reason}}</textarea>
+              <label for="reason">Why would you love an indoor soccer spot in Staten Island? (optional)</label>
+              <textarea id="reason" name="reason" rows="4" maxlength="1000" {{invalid:reason}} aria-describedby="reason-error">{{value:reason}}</textarea>
               <p class="field-error" id="reason-error">{{error:reason}}</p>
             </div>
             <p class="wide form-note">We collect these details to manage the waitlist, contact you about the opening and discount, and understand local interest.</p>
