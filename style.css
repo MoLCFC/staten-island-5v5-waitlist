@@ -44,7 +44,9 @@ h1, h2 {
   text-wrap: balance;
 }
 
+.mast { background: var(--white); color: var(--ink); }
 .mast-inner { min-height: 4.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mast :focus-visible { outline-color: var(--green-deep); }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -54,7 +56,6 @@ h1, h2 {
   font-weight: 750;
   text-decoration: none;
 }
-.brand-lockup { border-radius: .45rem; background: var(--white); padding-inline: .3rem; }
 .brand-lockup img { display: block; width: clamp(7.5rem, 19vw, 11rem); height: auto; aspect-ratio: 3; object-fit: contain; }
 .button {
   display: inline-flex;
@@ -79,7 +80,7 @@ h1, h2 {
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: var(--green-hover); transform: translateY(-2px); }
   .button-outline:hover { border-color: var(--green); background: var(--field-dark); }
-  .admin .button-outline:hover { background: var(--green-pale); color: var(--ink); border-color: var(--green-deep); }
+  .mast .button-outline:hover, .admin .button-outline:hover { background: var(--green-pale); color: var(--ink); border-color: var(--green-deep); }
   .button:disabled:hover { background: var(--line-light); transform: none; }
 }
 
@@ -89,6 +90,7 @@ h1, h2 {
   display: grid;
   align-items: center;
   min-height: clamp(34rem, 49vw, 40rem);
+  margin-top: 1rem;
   margin-bottom: clamp(2.25rem, 5vw, 4.5rem);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius);
