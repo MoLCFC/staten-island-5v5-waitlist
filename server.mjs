@@ -13,7 +13,7 @@ const stylesheet = readFileSync(new URL('./style.css', import.meta.url));
 const adminSearch = readFileSync(new URL('./admin-search.js', import.meta.url));
 const images = new Map([
   ['five-aside-logo.png', 'image/png'],
-  ['five-aside-hero.jpg', 'image/jpeg'],
+  ['five-aside-pitch.jpg', 'image/jpeg'],
   ['five-aside-kit.jpg', 'image/jpeg'],
 ].map(([file, type]) => ['/' + file, { type, body: readFileSync(new URL('./' + file, import.meta.url)) }]));
 const visitorPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
