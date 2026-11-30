@@ -5,53 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Join the waitlist for a planned indoor 5v5 soccer field rental in Staten Island.">
   <title>Indoor 5v5 Soccer in Staten Island</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="mast wrap">
-    <a href="/" aria-label="Home">Staten Island, NY</a>
-    <a href="#waitlist">The waitlist</a>
+  <header class="mast" id="top">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="./" aria-label="Indoor 5v5 home">
+        <span class="field-mark" aria-hidden="true"></span>Indoor 5v5
+      </a>
+      <nav aria-label="Main"><a class="button button-outline" href="#waitlist">The waitlist</a></nav>
+    </div>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="headline">
+      <figure class="hero-visual">
+        <img src="./soccer-hero.jpg" alt="Players on an indoor soccer pitch" width="1536" height="1024" fetchpriority="high">
+        <figcaption>Concept image</figcaption>
+      </figure>
       <div class="hero-copy">
-        <h1 id="headline">Indoor 5v5<br>for Staten Island.</h1>
-        <p>We’re planning an indoor field you can rent with your team.</p>
-        <a class="button" href="#waitlist">Join for a discount</a>
-      </div>
-      <div class="pitch" aria-hidden="true">
-        <div class="markings">
-          <i class="halfway"></i><i class="circle"></i>
-          <i class="box box-left"></i><i class="box box-right"></i>
-          <i class="goal goal-left"></i><i class="goal goal-right"></i>
-          <i class="player light p1"></i><i class="player light p2"></i><i class="player light p3"></i><i class="player light p4"></i><i class="player light p5"></i>
-          <i class="player dark p6"></i><i class="player dark p7"></i><i class="player dark p8"></i><i class="player dark p9"></i><i class="player dark p10"></i>
-        </div>
+        <h1 id="headline">Indoor 5v5.<br>Staten Island.</h1>
+        <p>We’re planning an indoor soccer field you can rent with your crew.</p>
+        <a class="button" href="#waitlist"><!-- discount-cta -->About the waitlist</a>
       </div>
     </section>
     <section class="signup" id="waitlist" aria-labelledby="join-heading">
       <div class="form-layout wrap">
-        <div>
-          <h2 id="join-heading">Get on the waitlist.</h2>
-          <p>Sign up for a rental discount and updates as we work to secure a location.</p>
+        <div class="signup-copy">
+          <h2 id="join-heading">Get on the<br> waitlist.</h2>
+          <p>Sign up for a rental discount and updates as we look for a Staten Island location.</p>
         </div>
-        <div>
+        <div class="form-card">
           <!-- status -->
-          <form action="/waitlist#waitlist" method="post">
-            <label>Full name <input name="name" autocomplete="name" maxlength="120" required></label>
-            <label>Date of birth <input type="date" name="birthDate" autocomplete="bday" min="1900-01-01" required></label>
-            <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-            <label>Phone number <input type="tel" name="phone" autocomplete="tel" maxlength="35" required></label>
-            <label class="wide">Why would you love an indoor soccer spot in Staten Island?
-              <textarea name="reason" rows="4" maxlength="1000" required></textarea>
-            </label>
+          <!-- preview-start -->
+          <div class="notice"><strong>Online signups aren’t available here yet.</strong><p>We’re still planning the Staten Island field.</p></div>
+          <!-- preview-end -->
+          <!-- live-form
+          <form class="waitlist-form" action="/waitlist#waitlist" method="post">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="120" value="{{value:name}}" {{invalid:name}} aria-describedby="name-error" required>
+              <p class="field-error" id="name-error">{{error:name}}</p>
+            </div>
+            <div class="field">
+              <label for="birthDate">Date of birth</label>
+              <input id="birthDate" type="date" name="birthDate" autocomplete="bday" min="1900-01-01" max="{{today}}" value="{{value:birthDate}}" {{invalid:birthDate}} aria-describedby="birthDate-error" required>
+              <p class="field-error" id="birthDate-error">{{error:birthDate}}</p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" autocomplete="email" maxlength="254" value="{{value:email}}" {{invalid:email}} aria-describedby="email-error" required>
+              <p class="field-error" id="email-error">{{error:email}}</p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="35" value="{{value:phone}}" {{invalid:phone}} aria-describedby="phone-error" required>
+              <p class="field-error" id="phone-error">{{error:phone}}</p>
+            </div>
+            <div class="field wide">
+              <label for="reason">Why would you love an indoor soccer spot in Staten Island?</label>
+              <textarea id="reason" name="reason" rows="4" maxlength="1000" {{invalid:reason}} aria-describedby="reason-error" required>{{value:reason}}</textarea>
+              <p class="field-error" id="reason-error">{{error:reason}}</p>
+            </div>
             <p class="wide form-note">We collect these details to manage the waitlist, contact you about the opening and discount, and understand local interest.</p>
             <button class="button wide" type="submit">Join the waitlist</button>
           </form>
+          live-form -->
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap">Indoor 5v5 soccer in Staten Island</footer>
+  <footer class="wrap footer">
+    <span>Indoor 5v5 soccer in Staten Island</span>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>

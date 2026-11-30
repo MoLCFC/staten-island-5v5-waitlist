@@ -2,6 +2,9 @@
   "name": "staten-island-five-a-side",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs" },
+  "scripts": {
+    "start": "node server.mjs",
+    "admin:setup": "node server.mjs --setup-admin"
+  },
   "engines": { "node": ">=20" }
 }
