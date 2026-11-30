@@ -86,7 +86,6 @@ function page(response, status, { message = '', headers = {}, joined = false, en
     return errors[field] ? 'aria-invalid="true"' : '';
   });
   html = html.replace(/<!-- preview-start -->[\s\S]*?<!-- preview-end -->/, '')
-    .replace('<!-- discount-cta -->About the waitlist', 'Join for a discount')
     .replace('href="./style.css"', 'href="/style.css"')
     .replaceAll('src="./five-aside-', 'src="/five-aside-')
     .replace('href="./"', 'href="/"');
@@ -201,7 +200,7 @@ export const server = createServer(async (request, response) => {
     }
     if (request.method === 'GET' && path === '/joined') {
       return page(response, 200, {
-        message: '<div class="notice success-panel" role="status"><strong>You’re on the waitlist.</strong><p>We’ll contact you about the discount and opening updates.</p></div>',
+        message: '<div class="notice success-panel" role="status"><strong>You’re on the waitlist.</strong><p>We’ll contact you about early access and opening updates.</p></div>',
         joined: true,
       });
     }
