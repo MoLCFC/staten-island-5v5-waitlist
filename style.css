@@ -54,25 +54,8 @@ h1, h2 {
   font-weight: 750;
   text-decoration: none;
 }
-.field-mark {
-  position: relative;
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 1.7rem;
-  height: 1.2rem;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-  color: var(--green);
-}
-.field-mark::before, .field-mark::after {
-  position: absolute;
-  content: "";
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-.field-mark::before { height: 100%; border-left: 1px solid currentColor; }
-.field-mark::after { width: .45rem; aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; }
+.brand-lockup { border-radius: .45rem; background: var(--white); padding-inline: .3rem; }
+.brand-lockup img { display: block; width: clamp(7.5rem, 19vw, 11rem); height: auto; aspect-ratio: 3; object-fit: contain; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -195,7 +178,6 @@ textarea { resize: vertical; }
 .admin .notice-error { color: var(--error); }
 .admin h1 { font-size: clamp(2.15rem, 5vw, 3.5rem); }
 .admin h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-.admin .field-mark { color: var(--green-deep); }
 .admin .button-outline { border-color: var(--input-border); }
 .login-card { width: min(100%, 28rem); margin: clamp(0rem, 6vh, 4rem) auto; }
 .login-card h1 { margin-top: 1.65rem; font-size: clamp(2rem, 5vw, 2.85rem); }
@@ -232,6 +214,11 @@ tbody td:nth-child(5) { min-width: 13rem; max-width: 25rem; white-space: pre-wra
 .entry-cards dl { display: grid; gap: .85rem; margin: 0; padding: 0 .25rem 1rem; }
 .entry-cards dt { font-weight: 650; }
 .entry-cards dd { margin: .15rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.kit-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.kit-section h2 { font-size: clamp(2rem, 4vw, 3.65rem); }
+.kit-section figure { margin: 1.3rem 0 0; }
+.kit-section img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.kit-section figcaption { margin-top: .6rem; color: var(--muted-light); font-size: .9rem; }
 
 @keyframes arrive {
   from { opacity: 0; transform: translateY(.75rem); }
@@ -250,7 +237,6 @@ tbody td:nth-child(5) { min-width: 13rem; max-width: 25rem; white-space: pre-wra
 @media (max-width: 56rem), (max-width: 65rem) and (orientation: portrait) {
   .wrap, .admin-wrap { width: min(calc(100% - 2rem), 77rem); }
   .form-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .signup h2 br { display: none; }
   .table-scroll { display: none; }
   .entry-cards { display: block; }
 }

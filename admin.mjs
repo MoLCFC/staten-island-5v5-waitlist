@@ -49,7 +49,7 @@ function layout(title, content, script = '') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} | Indoor 5v5</title>
+  <title>${title} | Five Aside</title>
   <link rel="stylesheet" href="/style.css">
   ${script}
 </head>
@@ -62,7 +62,7 @@ function layout(title, content, script = '') {
 function loginPage(message = '') {
   return layout('Admin sign in', `
     <div class="login-card">
-      <a class="wordmark" href="/"><span class="field-mark" aria-hidden="true"></span>Indoor 5v5</a>
+      <a class="wordmark brand-lockup" href="/"><img src="/five-aside-logo.png" alt="Five Aside home"></a>
       <h1>Admin sign in</h1>
       <p>View site traffic and waitlist entries.</p>
       ${message ? `<p class="notice notice-error" role="alert">${message}</p>` : ''}
@@ -106,7 +106,7 @@ function dashboard(stats, visits, entries) {
   </li>`).join('');
   return layout('Admin dashboard', `
     <header class="admin-heading">
-      <div><h1>Waitlist dashboard</h1><p>Traffic and signups for the Staten Island 5v5 landing page.</p></div>
+      <div><h1>Waitlist dashboard</h1><p>Traffic and signups for Five Aside in Staten Island.</p></div>
       <div class="admin-actions">
         <a class="button button-outline" href="#entries-heading">View entries</a>
         <form method="post" action="/admin/logout"><button class="button button-outline" type="submit">Sign out</button></form>

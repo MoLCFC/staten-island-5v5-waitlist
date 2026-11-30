@@ -11,7 +11,11 @@ const waitlistFile = join(directory, 'waitlist.jsonl');
 const landing = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const stylesheet = readFileSync(new URL('./style.css', import.meta.url));
 const adminSearch = readFileSync(new URL('./admin-search.js', import.meta.url));
-const heroImage = readFileSync(new URL('./soccer-hero.jpg', import.meta.url));
+const images = new Map([
+  ['five-aside-logo.png', 'image/png'],
+  ['five-aside-hero.jpg', 'image/jpeg'],
+  ['five-aside-kit.jpg', 'image/jpeg'],
+].map(([file, type]) => ['/' + file, { type, body: readFileSync(new URL('./' + file, import.meta.url)) }]));
 const visitorPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const botPattern = /bot\b|crawler|spider|slurp|headless|facebookexternalhit|preview|monitor/i;
 const newYorkDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York' });
@@ -84,7 +88,7 @@ function page(response, status, { message = '', headers = {}, joined = false, en
   html = html.replace(/<!-- preview-start -->[\s\S]*?<!-- preview-end -->/, '')
     .replace('<!-- discount-cta -->About the waitlist', 'Join for a discount')
     .replace('href="./style.css"', 'href="/style.css"')
-    .replace('src="./soccer-hero.jpg"', 'src="/soccer-hero.jpg"')
+    .replaceAll('src="./five-aside-', 'src="/five-aside-')
     .replace('href="./"', 'href="/"');
   html = joined
     ? html.replace(/<!-- live-form[\s\S]*?live-form -->/, '')
@@ -188,8 +192,9 @@ export const server = createServer(async (request, response) => {
     if (request.method === 'GET' && path === '/style.css') {
       return respond(response, 200, 'text/css; charset=utf-8', stylesheet);
     }
-    if (request.method === 'GET' && path === '/soccer-hero.jpg') {
-      return respond(response, 200, 'image/jpeg', heroImage, { 'Cache-Control': 'public, max-age=3600' });
+    const image = images.get(path);
+    if (request.method === 'GET' && image) {
+      return respond(response, 200, image.type, image.body, { 'Cache-Control': 'public, max-age=3600' });
     }
     if (request.method === 'GET' && path === '/admin/search.js') {
       return respond(response, 200, 'text/javascript; charset=utf-8', adminSearch);
